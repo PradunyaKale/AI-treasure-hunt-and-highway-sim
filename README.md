@@ -2,6 +2,26 @@
 
 Part A uses value iteration to choose ship movements in a stochastic treasure-hunt grid. The state tracks the ship, both pirates, and the remaining treasure. Part B includes a highway simulator with a starter agent and a fixed-action demo.
 
+## Problem statement
+
+Open `A2-Intro-to-AI-Release.pdf` at the top of the original `A2` folder. If you are browsing this repository on GitHub, use the copy distributed with the course materials.
+
+## Methodology and demos
+
+### Part A · Treasure Hunt
+
+The agent models the grid as a Markov decision process. Each state records the ship position, the two pirate positions, and a bitmask of uncollected treasures. It precomputes transition probabilities for the ship and pirates to account for wind, movement boundaries, and pirate behavior.
+
+Value iteration estimates the expected discounted return for each action, using the rewards for movement, treasure, reaching the fort, and encountering pirates. The agent keeps the best action at each state and stops when the values converge or the planning time is nearly exhausted. The runner reports the mean discounted score over multiple episodes.
+
+![Treasure Hunt agent navigating the grid in a recorded episode](docs/media/treasure-hunt.gif)
+
+### Part B · Highway simulator
+
+The simulator gives the agent its current speed, lane, and nearest-vehicle distances by lane. The action space covers speed changes, lane changes, and a no-op. The demo selects the no-op at every step while the surrounding traffic moves. The starter file contains the interface for implementing a learned driving policy.
+
+![Highway demo with the green controlled car and red traffic cars](docs/media/highway-demo.gif)
+
 ## Setup
 
 Use Python 3.10 or 3.11. Run these commands from the repository root. In Windows PowerShell, use `py -3.10` in place of `python` for the first command if you use the Python launcher.
@@ -28,9 +48,3 @@ Open `outputs/treasure-hunt/0.gif`, `1.gif`, or `2.gif` in a browser. The termin
 ```
 
 Open `outputs/highway/0.gif` in a browser. Demo mode keeps the controlled car in its initial lane at its initial speed. The starter agent still needs a driving policy.
-
-## Screenshots
-
-- `screenshots/treasure-hunt.png` · Capture a GIF frame showing the ship, a pirate, treasure, and the fort. Pick a frame where the route is visible.
-- `screenshots/treasure-hunt-score.png` · Capture the terminal command and the printed `score` together.
-- `screenshots/highway-demo.png` · Capture the green controlled car alongside red traffic cars. Caption it as a fixed-action simulator demo.
