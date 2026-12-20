@@ -4,7 +4,7 @@ Part A uses value iteration to choose ship movements in a stochastic treasure-hu
 
 ## Problem statement
 
-Open `A2-Intro-to-AI-Release.pdf` at the top of the original `A2` folder. If you are browsing this repository on GitHub, use the copy distributed with the course materials.
+The original course handout covers both Treasure Hunt and the Highway simulator. [Read the Assignment 2 problem statement (PDF)](A2-Intro-to-AI-Release.pdf).
 
 ## Methodology and demos
 
